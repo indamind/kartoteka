@@ -8,3 +8,41 @@
 @media(max-width:650px){.left .corner{left:auto;right:0;transform:none}.book-controls{background:#1b1716bd;padding:3px 5px;border-radius:4px}.cover-emblem{height:54px}}
 .book-wrap,.book,.page-content{min-width:0;max-width:100%}.page h1,.page h2,.page h3{overflow-wrap:anywhere}.desk{grid-template-columns:minmax(0,1fr)}
 @media(max-width:350px){.page{padding-inline:19px}.page h2{font-size:30px}.page h1{font-size:37px}.page .lead{font-size:19px}.book-controls{font-size:12px;gap:3px}}
+
+/* 2026-12-05: one continuous greenhouse and tabletop. No separate desk panel. */
+body{background:#111b20 url('assets/greenhouse-desk.webp') center bottom / cover no-repeat fixed;}
+.greenhouse{min-height:100svh;justify-content:flex-start;}
+.top,.foot{flex-shrink:0;margin:0 auto;}
+.top{padding-top:16px;}
+.desk{background:none;box-shadow:none;isolation:auto;flex:1;align-content:end;min-height:0;}
+.desk:after{content:none;display:none;}
+.book-wrap{max-width:1060px;}
+.book-controls,.foot{background:none;text-shadow:0 1px 3px #000,0 0 7px #000;}
+@media(min-width:851px){
+ body{background-size:auto max(118svh,56.28vw);}
+ .desk{padding:clamp(105px,19vh,190px) clamp(55px,10.5vw,160px) clamp(25px,6.2vh,62px);}
+ .book{height:clamp(540px,calc(100svh - 300px),620px);}
+ .book-wrap{max-width:1030px;}
+ .foot{padding-bottom:12px;}
+}
+@media(min-width:851px) and (max-height:820px){body{background-size:auto max(137svh,56.28vw);} .desk{padding-top:55px;padding-bottom:24px;} .book{height:540px;}}
+@media(max-width:850px){.desk{padding-top:55px;padding-bottom:40px;}body{background-size:cover;background-position:50% bottom;}}
+@media(max-width:650px){.desk{padding:32px 30px 35px 13px;} .book-controls{background:none;} .book-wrap{max-width:440px;} .foot{padding-top:8px;}}
+/* Preserve the title spread's readable, visible download action on shorter screens. */
+@media(min-width:851px){
+ .desk{padding-top:clamp(65px,12vh,110px);padding-bottom:25px;}
+ .book-wrap{max-width:1100px;}
+ .book{height:clamp(540px,calc(100svh - 220px),640px);}
+ .page:has(h1) h1{font-size:clamp(43px,4.7vw,68px);}
+ .page:has(h1) .cover-emblem{height:46px;}
+ .page:has(h1) .lead{margin:8px 0;}
+ .page:has(h1) p{font-size:17px;margin-bottom:8px;}
+ .page:has(h1) .lead{font-size:23px;}
+ .page:has(h1) .small{font-size:13px;}
+ .page:has(h1) .download{margin:3px 0 6px;padding:8px 14px;}
+ .page:has(.toc) .toc button{padding:6px 0;}
+}
+@media(min-width:851px) and (max-height:820px){.desk{padding-top:30px;padding-bottom:15px;}.book{height:540px;}.page:has(h1) .cover-emblem{height:35px;}.page:has(h1) .lead{font-size:21px;}.page:has(h1) p{font-size:16px;}.page:has(h1) .small{font-size:12px;}}
+@media(min-width:851px){.desk{padding-top:clamp(50px,10vh,95px);padding-bottom:20px;}}
+@media(min-width:851px) and (max-height:820px){.desk{padding-top:20px;padding-bottom:12px;}}
+@media(max-width:650px){.chibo{bottom:-55px;right:-12px;width:48px;height:48px;}.desk{padding-bottom:57px;}}
