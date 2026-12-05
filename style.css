@@ -68,3 +68,11 @@ body{background:#111b20 url('assets/greenhouse-desk.webp') center bottom / cover
 }
 @media(max-width:850px){.brand-icon{width:28px;height:28px}.desk{align-content:start;}}
 @media(max-width:650px){.desk{padding-top:18px;padding-left:9px;padding-right:28px}.book-wrap{max-width:480px;}}
+
+/* v4: lavender watercolor journal paper. Only page surfaces and page-local accents change. */
+.page{--ink:#392f42;--paper:#f4ede7;--muted:#75647c;background-color:var(--paper);box-shadow:0 2px 0 #aea0a4,0 4px 0 #ded0cb,0 6px 0 #a89a9e,0 8px 0 #d9c9c4,0 10px 0 #94858c;}
+.page.left{background-image:linear-gradient(90deg,#7e5d7b16,transparent 9%,transparent 87%,#65506c18 95%,#55435150),url('assets/watercolor-left.webp');background-size:100% 100%;background-position:center;}
+.page.right{background-image:linear-gradient(90deg,#55435152,transparent 9%,transparent 94%,#846b8720),url('assets/watercolor-right.webp');background-size:100% 100%;background-position:center;}
+.page:before{border-color:#9c85a24a;border-top-color:#9c85a25c;border-bottom-color:#9c85a25c;}
+.page h1,.page h2{color:#49354e;}.page h3,.page .lead{color:#654a70;}.page .small{color:#66576c;}.page .running,.page .folio,.toc .num,.toc .end{color:#7a6382;}.page .running{border-bottom-color:#ab94af88;}.page .cover-emblem,.page .flourish{color:#997e9f;}
+.page .toc button{color:#45384c;border-bottom-color:#a58daa70;}.page .toc button:hover{color:#754779;background:#b9a2c01f;}.page .chapter-list li{border-bottom-color:#ad96b74a;}.page .chapter-list b{color:#65466b;}.page .note{border-left-color:#a18aaa;background:#b7a0c01c;color:#58485e;}.page .photo{background:#f5ecea;color:#695570;box-shadow:1px 5px 9px #54405940;}.page .node{background:#e8dce9;border-color:#ab90b0;}.page .diagram{background:radial-gradient(ellipse,#f6edf580,transparent 70%);}.page .code-note{background:#b49fbc20;border-color:#a38aad60;color:#60476a;}.page .steps li{border-bottom-color:#ae95b355;}.page .steps li:before{color:#81618a;}.page-content{scrollbar-color:#ad94b4 transparent;}
