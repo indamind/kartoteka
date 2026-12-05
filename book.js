@@ -22,7 +22,63 @@ function markup(i,s){const ch=chapters[i];return `<div class="running"><span>${i
 function show(){left.innerHTML=markup(index,0);right.innerHTML=markup(index,1);book.classList.toggle('mobile-left',side===0);update();}
 function update(){prev.disabled=busy||index===0&&(!mq.matches||side===0);next.disabled=busy||index===chapters.length-1&&(!mq.matches||side===1);count.textContent=mq.matches?`${pad(index*2+side+1)} / ${chapters.length*2}`:`${pad(index*2+1)} — ${pad(index*2+2)}`;document.querySelectorAll('.bookmark').forEach((b,i)=>b.setAttribute('aria-current',String(i===index)));}
 $('.bookmarks').innerHTML=chapters.map((c,i)=>`<button class="bookmark" data-goto="${i}" title="${c.title}" aria-label="${c.title}">${i===0?'◈':pad(i)}</button>`).join('');
-function go(i,s=0){if(busy||i<0||i>=chapters.length)return;if(i===index){side=s;show();return;}if(mq.matches||reduce.matches){index=i;side=s;show();return;}busy=true;update();const forward=i>index, first=forward?right:left, end=forward?left:right;turn.classList.toggle('reverse',!forward);turn.querySelector('.front').innerHTML=`<div class="page ${forward?'right':'left'}">${first.innerHTML}</div>`;turn.querySelector('.back').innerHTML=`<div class="page ${forward?'left':'right'}">${markup(i,forward?0:1)}</div>`;first.innerHTML=markup(i,forward?1:0);turn.hidden=false;turn.classList.remove('go');void turn.offsetWidth;turn.classList.add('go');let finished=false;function finish(){if(finished)return;finished=true;turn.hidden=true;turn.classList.remove('go');index=i;side=s;busy=false;show();}turn.addEventListener('animationend',finish,{once:true});setTimeout(finish,850);}
+// Keep the paper and the book at fixed coordinates throughout a turn.
+// A single animation owns the commit; no competing animationend/timeout handlers.
+let activeTurn = null;
+const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
+function makeFace(source, destination, s) {
+  const page = source.cloneNode(false);
+  page.removeAttribute('id');
+  page.innerHTML = destination == null ? source.innerHTML : markup(destination,s);
+  page.inert = true;
+  page.setAttribute('aria-hidden','true');
+  return page;
+}
+function commitTurn(t) {
+  if (activeTurn !== t) return;
+  // The exposed page has already been rendered. Only commit the landing side.
+  t.landing.innerHTML = t.back.innerHTML;
+  t.landing.querySelector('.page-content').scrollTop = 0;
+  index=t.index;side=t.side;
+  turn.hidden=true;
+  t.animation?.cancel();
+  turn.querySelector('.front').replaceChildren();
+  turn.querySelector('.back').replaceChildren();
+  book.classList.remove('is-turning');
+  left.inert=false;right.inert=false;
+  activeTurn=null;busy=false;update();
+}
+async function go(i,s=0){
+  if(busy||i<0||i>=chapters.length)return;
+  if(i===index){if(side!==s){side=s;show();}return;}
+  if(mq.matches||reduce.matches){index=i;side=s;show();return;}
+  busy=true;update();
+  const forward=i>index, first=forward?right:left, landing=forward?left:right;
+  const oldScroll=first.querySelector('.page-content').scrollTop;
+  const front=makeFace(first,null,forward?1:0), back=makeFace(landing,i,forward?0:1);
+  const t={index:i,side:s,landing,back,animation:null};activeTurn=t;
+  turn.classList.toggle('reverse',!forward);
+  turn.querySelector('.front').replaceChildren(front);
+  turn.querySelector('.back').replaceChildren(back);
+  turn.hidden=false;book.classList.add('is-turning');
+  front.querySelector('.page-content').scrollTop=oldScroll;
+  left.inert=true;right.inert=true;
+  // Prepare the incoming page while the existing sheet still covers it.
+  first.innerHTML=markup(i,forward?1:0);
+  first.querySelector('.page-content').scrollTop=0;
+  await nextFrame();await nextFrame();
+  if(activeTurn!==t)return;
+  if(mq.matches||reduce.matches){commitTurn(t);book.classList.toggle('mobile-left',side===0);return;}
+  const angle=forward?-180:180;
+  t.animation=turn.animate([{transform:'rotateY(0deg)'},{transform:`rotateY(${angle}deg)`}],{duration:760,easing:'cubic-bezier(.42,0,.32,1)',fill:'forwards'});
+  try {await t.animation.finished;} catch { /* a resize can cancel the current turn */ }
+  commitTurn(t);
+}
+// Warm up the illustration cache before a sheet needs it.
+const warmedImages=[];
+for(const ch of chapters){for(const match of (ch.l+ch.r).matchAll(/<img[^>]+src="([^"]+)"/g)){
+  const img=new Image();img.src=match[1];warmedImages.push(img);img.decode?.().catch(()=>{});
+}}
 function step(d){if(busy)return;if(mq.matches){let page=index*2+side+d;if(page>=0&&page<chapters.length*2)go(Math.floor(page/2),page%2);}else go(index+d);}
 prev.addEventListener('click',()=>step(-1));next.addEventListener('click',()=>step(1));$('#contents').addEventListener('click',()=>go(0,mq.matches?1:0));document.addEventListener('click',e=>{const target=e.target.closest('[data-goto],[data-step],[data-photo]');if(!target||target.closest('.turn-sheet'))return;if(target.hasAttribute('data-goto'))go(+target.dataset.goto);if(target.hasAttribute('data-step'))step(+target.dataset.step);if(target.dataset.photo){$('#largeImg').src=target.dataset.photo;$('#largeImg').alt=target.getAttribute('aria-label');$('#lightbox').showModal();}});
-$('#closeBox').addEventListener('click',()=>$('#lightbox').close());$('#lightbox').addEventListener('click',e=>{if(e.target===$('#lightbox'))$('#lightbox').close();});document.addEventListener('keydown',e=>{if($('#lightbox').open||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,textarea'))return;if(e.key==='ArrowRight'){e.preventDefault();step(1);}if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}});let touch;book.addEventListener('touchstart',e=>{touch=[e.changedTouches[0].clientX,e.changedTouches[0].clientY]},{passive:true});book.addEventListener('touchend',e=>{if(!touch)return;let dx=e.changedTouches[0].clientX-touch[0],dy=e.changedTouches[0].clientY-touch[1];if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.6)step(dx<0?1:-1);touch=null;},{passive:true});mq.addEventListener('change',()=>{if(!busy)show()});let talkTimer;const phrases=['Псс. У злодея уже есть такса?','А где мои игрушки?','Нюх-нюх… новый персонаж!','Лапки требуют отдыха.'];let talk=0;$('#chibo').addEventListener('click',()=>{let b=$('.chibo-talk');b.textContent=phrases[talk++%phrases.length];b.hidden=false;clearTimeout(talkTimer);talkTimer=setTimeout(()=>b.hidden=true,4200);});show();
+$('#closeBox').addEventListener('click',()=>$('#lightbox').close());$('#lightbox').addEventListener('click',e=>{if(e.target===$('#lightbox'))$('#lightbox').close();});document.addEventListener('keydown',e=>{if($('#lightbox').open||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,textarea'))return;if(e.key==='ArrowRight'){e.preventDefault();step(1);}if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}});let touch;book.addEventListener('touchstart',e=>{touch=[e.changedTouches[0].clientX,e.changedTouches[0].clientY]},{passive:true});book.addEventListener('touchend',e=>{if(!touch)return;let dx=e.changedTouches[0].clientX-touch[0],dy=e.changedTouches[0].clientY-touch[1];if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.6)step(dx<0?1:-1);touch=null;},{passive:true});mq.addEventListener('change',()=>{if(activeTurn)commitTurn(activeTurn);show()});reduce.addEventListener('change',()=>{if(reduce.matches&&activeTurn)commitTurn(activeTurn);});let talkTimer;const phrases=['Псс. У злодея уже есть такса?','А где мои игрушки?','Нюх-нюх… новый персонаж!','Лапки требуют отдыха.'];let talk=0;$('#chibo').addEventListener('click',()=>{let b=$('.chibo-talk');b.textContent=phrases[talk++%phrases.length];b.hidden=false;clearTimeout(talkTimer);talkTimer=setTimeout(()=>b.hidden=true,4200);});show();
