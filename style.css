@@ -560,3 +560,318 @@ body{background:#111b20 url('assets/greenhouse-desk.webp') center bottom / cover
 
 .page .album .dossier-heading{margin:9px 0 18px;padding:0;background:none;line-height:1}
 .dossier-heading img{display:block;width:100%;height:auto}
+
+/* Глава 02 (Места встречи): золотая середина — средний шрифт Lora, автоподгонка коллажа, строго без скролла */
+.page:has(.material-2) {
+  --base: #f4ede2;
+  padding-top: clamp(16px, 2vw, 26px);
+  padding-bottom: 16px;
+}
+.page.left:has(.material-2),
+.page.right:has(.material-2) {
+  background-image:
+    var(--stock),
+    linear-gradient(to right, rgba(138, 114, 92, 0.085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(138, 114, 92, 0.085) 1px, transparent 1px),
+    url('assets/fine-grain.png'),
+    linear-gradient(90deg, #816c5a10, transparent 8%, transparent 97%, #816c5a0d);
+  background-repeat: no-repeat, repeat, repeat, repeat, no-repeat;
+  background-size: min(22%, 106px) auto, 20px 20px, 20px 20px, 256px 256px, 100% 100%;
+  background-position: right bottom, center, center, center, center;
+}
+.page.right:has(.material-2) {
+  background-position: left bottom, center, center, center, center;
+}
+.page:has(.material-2) .running {
+  padding-bottom: 4px;
+  margin-bottom: 7px;
+  flex-shrink: 0;
+}
+.page:has(.material-2) .folio {
+  padding-top: 4px;
+  flex-shrink: 0;
+}
+
+/* На десктопе страница не скроллится: текст держит размер, а нижний коллаж подстраивается под остаток высоты */
+.page:has(.material-2) .page-content {
+  display: flex;
+  flex-direction: column;
+}
+@media (min-width: 651px) {
+  .page:has(.material-2) .page-content {
+    overflow-y: hidden;
+  }
+}
+.page .album.material-2 {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.page .album.material-2 > header {
+  flex: 0 0 auto;
+}
+.page .album.material-2 .manuscript {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.page .album.material-2 .manuscript > :not(.scrap-bottom) {
+  flex: 0 0 auto;
+}
+
+/* Единый средний читаемый шрифт Lora на обеих страницах */
+.page .album.material-2 .manuscript p,
+.page .album.material-2 .manuscript li {
+  font-family: 'Lora', Georgia, 'Times New Roman', serif;
+  font-weight: 500;
+  color: #2f2328;
+}
+
+/* Левая страница (05 · Места встречи) */
+.page .album.material-2.recto .recto-head {
+  min-height: auto;
+  margin: 0 0 9px;
+}
+.page .album.material-2.recto .specimen .relic {
+  max-height: clamp(106px, 12vw, 140px);
+}
+.page .album.material-2.recto .specimen figcaption {
+  font-size: clamp(16px, 1.28vw, 19px);
+  padding: 2px 6px;
+}
+.page .album.material-2.recto .title-art {
+  max-height: clamp(98px, 10.8vw, 128px);
+}
+.page .album.material-2.recto .manuscript p {
+  font-size: clamp(14.5px, 1.18vw, 17px);
+  line-height: 1.4;
+  letter-spacing: 0.004em;
+  margin: 0 0 0.54em;
+}
+.page .album.material-2.recto .manuscript p:first-of-type::first-letter {
+  float: left;
+  font-family: 'Lora', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 2.32em;
+  line-height: 0.85;
+  padding: 2px 6px 0 0;
+  color: #7c3f4f;
+}
+.page .album.material-2.recto .note {
+  margin: 6px 1% 4px;
+  padding: 11px 7% 11px 7%;
+  min-height: 0;
+  font-size: clamp(18px, 1.44vw, 21.5px);
+  line-height: 1.06;
+}
+
+/* Правая страница (06 · Места встречи): заголовок в одну строку без обрезки */
+.page .album.material-2.verso .verso-head.verso-scrap-head {
+  min-height: auto;
+  padding: 8px 6px 4px 4px;
+  margin: 0 0 4px;
+  overflow: visible;
+  display: flex;
+  align-items: center;
+}
+.page .album.material-2.verso .verso-head.verso-scrap-head:before {
+  display: none;
+}
+.page .album.material-2.verso .scrap-single-line {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.28em;
+  white-space: nowrap;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 6px 16px 7px 14px;
+  font: 500 clamp(20px, 1.95vw, 28px)/1.1 'Lora', Georgia, serif;
+  letter-spacing: -0.02em;
+  color: #3d2a30;
+  background: linear-gradient(102deg, #efe2ce, #f7efe2 70%, #eadac2);
+  border: 1px solid #ccb39699;
+  box-shadow: 1px 3px 7px rgba(74, 52, 38, 0.14);
+  transform: rotate(-0.8deg);
+  clip-path: polygon(0 4%, 18% 0, 44% 3%, 72% 0, 100% 3%, 98.5% 50%, 100% 96%, 76% 100%, 48% 96%, 22% 100%, 1% 95%);
+}
+.page .album.material-2.verso .scrap-single-line:after {
+  content: '';
+  position: absolute;
+  top: -7px;
+  right: 14px;
+  width: 46px;
+  height: 13px;
+  background: rgba(169, 120, 128, 0.58);
+  border-inline: 2px dotted rgba(248, 240, 232, 0.8);
+  transform: rotate(6deg);
+  pointer-events: none;
+}
+.page .album.material-2.verso .scrap-single-line em {
+  display: inline;
+  margin: 0;
+  font: 500 1.24em/0.95 AlbumHand, cursive;
+  color: #7c3f4f;
+  letter-spacing: -0.01em;
+}
+
+/* Карточки сцен (Архив / Вокзал / Оранжерея) */
+.page .album.material-2.verso .scene-photos {
+  gap: 10px;
+  padding: 8px 4px 10px;
+}
+.page .album.material-2.verso .scene-print {
+  position: relative;
+  padding: 5px 5px 4px;
+  background: #fbf5ea;
+  border: 1px solid #d5bfa3;
+  box-shadow: 1px 4px 9px rgba(66, 46, 32, 0.22);
+  transform: rotate(-2.2deg);
+}
+.page .album.material-2.verso .scene-print:nth-child(2) {
+  transform: rotate(1.6deg) translateY(2px);
+}
+.page .album.material-2.verso .scene-print:nth-child(3) {
+  transform: rotate(-1.4deg) translateY(-1px);
+}
+.page .album.material-2.verso .scene-print:before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 38px;
+  height: 11px;
+  background: rgba(140, 155, 118, 0.65);
+  border-inline: 2px dotted rgba(250, 244, 234, 0.75);
+  z-index: 2;
+  pointer-events: none;
+}
+.page .album.material-2.verso .scene-print:nth-child(2):before {
+  background: rgba(186, 146, 116, 0.62);
+  transform: translateX(-50%) rotate(4deg);
+}
+.page .album.material-2.verso .scene-print:nth-child(3):before {
+  background: rgba(168, 124, 134, 0.58);
+  transform: translateX(-50%) rotate(-2deg);
+}
+.page .album.material-2.verso .scene-print img {
+  aspect-ratio: 1 / 1;
+  height: auto;
+  border: 1px solid #e1d0b9;
+}
+.page .album.material-2.verso .scene-print figcaption {
+  font: 500 clamp(16px, 1.28vw, 19px)/1 AlbumHand, cursive;
+  color: #5b3842;
+  padding: 4px 0 1px;
+}
+
+/* Список под картинками — средний размер, комфортный интервал */
+.page .album.material-2.verso .chapter-list {
+  display: grid;
+  gap: 6px;
+  margin-top: 2px;
+}
+.page .album.material-2.verso .chapter-list li {
+  background: linear-gradient(180deg, rgba(252, 247, 238, 0.92), rgba(242, 232, 217, 0.84));
+  border: 1px solid #d4bea299;
+  border-left: 3px solid #9c6a73;
+  padding: 6px 10px 6px 20px;
+  font-size: clamp(13.8px, 1.12vw, 16px);
+  line-height: 1.35;
+  box-shadow: 0 2px 5px rgba(72, 52, 38, 0.08);
+}
+.page .album.material-2.verso .chapter-list li:before {
+  left: 7px;
+  top: 7px;
+  color: #8f5c68;
+}
+
+/* Нижний коллаж автоматически занимает ровно весь остаток места до подписи и никогда не обрезается */
+.page .album.material-2 .scrap-bottom {
+  flex: 1 1 0;
+  min-height: 0;
+  padding: 6px 0 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+.page .album.material-2 .scrap-bottom .scrap-collage {
+  display: block;
+  width: 94%;
+  height: 100%;
+  max-height: 124px;
+  object-fit: contain;
+  object-position: center center;
+  filter: drop-shadow(1px 3px 4px rgba(68, 46, 36, 0.2));
+}
+.page .album.material-2 .scrap-bottom-r .scrap-collage {
+  width: 96%;
+  max-height: 132px;
+}
+
+@media (max-width: 650px) {
+  .page:has(.material-2) {
+    padding: 18px 16px 20px;
+  }
+  .page .album.material-2,
+  .page .album.material-2 .manuscript {
+    flex: 1 0 auto;
+    min-height: auto;
+  }
+  .page .album.material-2.recto .specimen .relic {
+    max-height: 112px;
+  }
+  .page .album.material-2.recto .manuscript p {
+    font-size: 15px;
+    line-height: 1.38;
+  }
+  .page .album.material-2.recto .note {
+    padding: 10px 14px;
+    font-size: 18.5px;
+  }
+  .page .album.material-2.verso .scrap-single-line {
+    font-size: clamp(19px, 5.5vw, 25px);
+    padding: 6px 14px;
+  }
+  .page .album.material-2.verso .scene-photos {
+    gap: 6px;
+  }
+  .page .album.material-2 .scrap-bottom {
+    flex: 0 0 auto;
+    padding-top: 8px;
+  }
+  .page .album.material-2 .scrap-bottom .scrap-collage {
+    width: 90%;
+    height: auto;
+    max-height: 88px;
+  }
+}
+
+.page.page:has(.album.material-3){background:#f6efdd url('assets/world-paper.webp') center/100% 100% no-repeat}
+.page:has(.material-3){--outer-art:none}
+.album.material-3 .world-collage{display:block;width:100%;max-height:145px;object-fit:contain;margin:16px auto 0}
+.page .album.material-3 h2.relation-title{display:block;position:relative;width:fit-content;max-width:100%;margin:4px auto 12px;padding:9px 13px 11px;color:#54373b;text-align:center;font:italic 500 clamp(20px,2.15vw,34px)/1.1 Georgia,serif;background:linear-gradient(105deg,#e4d3b3e6,#f8eddae8 48%,#e9d6badd),url('assets/paper.webp') center/cover;clip-path:polygon(1% 5%,25% 1%,51% 4%,82% 1%,100% 5%,99% 33%,100% 73%,99% 97%,70% 99%,49% 96%,22% 99%,0 95%,1% 66%,0 37%);transform:rotate(-1deg)}
+.page .album.material-3 h2.relation-title em{display:inline;font:500 1.13em/1 AlbumHand,cursive;color:#6f3944}
+.relation-sketch{position:relative;isolation:isolate;width:100%;aspect-ratio:400/295;margin:14px 0 12px}
+.relation-sketch svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.relation-sketch .instant{position:absolute;z-index:1;display:block;width:26%;padding:1.1% 1.1% 2.9%;background:#faf5e8;box-shadow:0 2px 4px #5d43344d,inset 0 0 0 1px #a38a642e}
+.instant img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.instant:before{content:'';position:absolute;width:47%;height:10%;top:-4%;left:27%;z-index:1;transform:rotate(-7deg);background:repeating-linear-gradient(75deg,#8b906035 0 1px,transparent 1px 5px),#b1ae83bd;clip-path:polygon(1% 0,100% 4%,97% 30%,100% 75%,98% 100%,0 96%,2% 60%,0 24%)}
+.instant-dark{left:2%;top:4%;transform:rotate(-6deg)}
+.instant-brunette{right:2%;top:4%;transform:rotate(5deg)}
+.instant-blond{left:37%;bottom:1%;transform:rotate(-3deg)}
+.instant-brunette:before{background-color:#bd9594b8}.instant-blond:before{background-color:#c8b28bc9}
+
+.page .album.material-3.recto .recto-head{min-height:0;margin:0 0 6px;padding-block:0}
+.page .album.material-3.recto .specimen .relic{max-height:clamp(65px,9vh,92px);object-fit:contain}
+.page .album.material-3.recto .manuscript p,.page .album.material-3.recto .chapter-list li{font-size:clamp(15px,1.12vw,18px);line-height:1.34}
+.page .album.material-3.recto .chapter-list li{padding-block:4px}
+.page .album.material-3.recto .world-collage{margin:7px auto 0;max-height:clamp(76px,13vh,130px)}
